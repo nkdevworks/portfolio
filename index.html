@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nkDevWorks | Professional Photoshop & Photo Editing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --accent-color: #00ff41;
+            --accent-cyan: #00ffff;
+            --dark-bg: #0a0a0a;
+            --darker-bg: #050505;
+            --light-text: #f0f0f0;
+            --medium-text: #aaaaaa;
+            --terminal-green: #00ff41;
+            --header-font: 'Roboto Mono', monospace;
+            --body-font: 'Open Sans', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--body-font);
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--header-font);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        a:hover {
+            color: var(--accent-cyan);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation - Optimized */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 10, 0.98);
+            padding: 15px 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 255, 65, 0.2);
+            will-change: transform;
+            transform: translateZ(0);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: var(--header-font);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        .nav-links a {
+            color: var(--light-text);
+            font-family: var(--header-font);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        /* Hero Section - Optimized with darker background */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 0 40px;
+            background: 
+                linear-gradient(rgba(5, 5, 5, 0.92), rgba(5, 5, 5, 0.88)),
+                url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=720&q=80&blur=50&brightness=30%');
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+        
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            padding: 0 15px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* FIXED PROFILE IMAGE CONTAINER */
+        .profile-image-container {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 4px solid var(--accent-color);
+            margin: 0 auto 30px;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.3);
+            overflow: hidden;
+            background-color: #222;
+            position: relative;
+        }
+        
+	.profile-image {
+	    width: 100%;
+	    height: 100%;
+	    object-fit: cover;
+	    object-position: center;
+	    z-index: 2;
+	    display: block;
+	}
+
+        
+        .profile-placeholder {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            color: var(--accent-color);
+            display: none;
+        }
+        
+        .hero h1 {
+            font-size: clamp(1.8rem, 5vw, 2.8rem);
+            margin-bottom: 20px;
+            color: var(--accent-color);
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            margin-bottom: 30px;
+            color: var(--light-text);
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .glitch-btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            font-family: var(--header-font);
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .glitch-btn:hover {
+            background-color: rgba(0, 255, 65, 0.1);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
+            transform: translateY(-3px);
+        }
+        
+        .glitch-btn:active {
+            transform: translateY(1px);
+        }
+		/* Tally Form Custom Styling */
+	.tally-form-embed {
+	    width: 100%;
+	    max-width: 800px;
+	    margin: 0 auto;
+	    border-radius: 8px;
+	    overflow: hidden;
+	    border: 2px solid rgba(0, 255, 65, 0.3);
+	    box-shadow: 
+		0 0 20px rgba(0, 255, 65, 0.1),
+		0 10px 40px rgba(0, 0, 0, 0.5);
+	    background: linear-gradient(145deg, rgba(10, 10, 10, 0.9), rgba(5, 5, 5, 0.95));
+	    position: relative;
+	}
+
+	.tally-form-embed::before {
+	    content: '';
+	    position: absolute;
+	    top: -2px;
+	    left: -2px;
+	    right: -2px;
+	    bottom: -2px;
+	    background: linear-gradient(45deg, #00ff41, #00ffff, #00ff41);
+	    border-radius: 10px;
+	    z-index: -1;
+	    opacity: 0.3;
+	    animation: pulse 3s ease-in-out infinite;
+	}
+
+	@keyframes pulse {
+	    0%, 100% { opacity: 0.3; }
+	    50% { opacity: 0.5; }
+	}
+
+	.tally-form-embed iframe {
+	    width: 100%;
+	    border: none;
+	    min-height: 650px;
+	    display: block;
+	}
+
+	/* Make sure Tally form inputs match your theme */
+	:root {
+	    /* These CSS variables will help Tally match your theme */
+	    --tally-primary: #00ff41;
+	    --tally-primary-hover: #00cc34;
+	    --tally-background: #0a0a0a;
+	    --tally-surface: #1a1a1a;
+	    --tally-text: #f0f0f0;
+	    --tally-text-secondary: #aaaaaa;
+	}
+
+	/* Responsive Design */
+	@media (max-width: 768px) {
+	    .tally-form-embed {
+		border-radius: 5px;
+		border-width: 1px;
+	    }
+	    
+	    .tally-form-embed iframe {
+		min-height: 750px;
+		height: auto;
+	    }
+	    
+	    .security-header > div {
+		flex-direction: column;
+		gap: 10px;
+	    }
+	    
+	    .form-footer .glitch-btn {
+		width: 100%;
+		max-width: 300px;
+	    }
+	}
+
+	@media (max-width: 480px) {
+	    .tally-form-embed iframe {
+		min-height: 850px;
+	    }
+	    
+	    .form-footer > div {
+		gap: 15px;
+	    }
+	}
+
+	/* Form loading state */
+	.tally-form-embed.loading {
+	    min-height: 400px;
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	}
+
+	.tally-form-embed.loading::after {
+	    content: 'LOADING SECURE FORM...';
+	    color: #00ff41;
+	    font-family: 'Roboto Mono', monospace;
+	    font-size: 0.9rem;
+	    letter-spacing: 2px;
+	}        
+        
+        
+        /* Section Styles - Optimized */
+        .section {
+            padding: clamp(50px, 8vw, 100px) 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            background-color: var(--dark-bg);
+        }
+        
+        .section-title {
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+            margin-bottom: clamp(30px, 5vw, 60px);
+            color: var(--accent-color);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title:before {
+            content: '>';
+            margin-right: 10px;
+            color: var(--terminal-green);
+        }
+        
+        /* Security Protocol - Optimized */
+        .protocol-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: clamp(20px, 4vw, 40px);
+        }
+        
+        .protocol-card {
+            background-color: rgba(20, 20, 20, 0.7);
+            padding: clamp(20px, 3vw, 30px);
+            border-radius: 5px;
+            border-left: 4px solid var(--accent-color);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            will-change: transform;
+        }
+        
+        .protocol-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .protocol-icon {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        
+        .protocol-card h3 {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin-bottom: 12px;
+            color: var(--accent-cyan);
+        }
+        
+        /* Portfolio - Fixed Slider Images */
+        .portfolio-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .slider-container {
+            margin-bottom: clamp(40px, 6vw, 60px);
+            position: relative;
+        }
+        
+        .image-slider {
+            position: relative;
+            width: 100%;
+            height: clamp(300px, 50vw, 500px);
+            overflow: hidden;
+            border: 2px solid rgba(0, 255, 65, 0.3);
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            background-color: #111;
+        }
+        
+        .slider-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Changed from cover to contain */
+            user-select: none;
+            pointer-events: none;
+            will-change: transform;
+            background-color: #111;
+        }
+        
+        .slider-before {
+            width: 50%;
+            overflow: hidden;
+            z-index: 2;
+        }
+        
+        .slider-after {
+            width: 100%;
+            z-index: 1;
+        }
+        
+        .slider-divider {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            background-color: var(--accent-color);
+            cursor: ew-resize;
+            z-index: 3;
+            transform: translateX(-50%);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+        }
+        
+        .slider-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent-color);
+            border: 3px solid #000;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            cursor: ew-resize;
+            z-index: 4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.9);
+        }
+        
+        .slider-handle:before,
+        .slider-handle:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 0;
+            border: 8px solid transparent;
+        }
+        
+        .slider-handle:before {
+            left: -18px;
+            border-right: 10px solid #000;
+        }
+        
+        .slider-handle:after {
+            right: -18px;
+            border-left: 10px solid #000;
+        }
+        
+        .slider-labels {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 3;
+            pointer-events: none;
+        }
+        
+        .slider-label {
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 3px;
+            font-family: var(--header-font);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .slider-caption {
+            text-align: center;
+            margin-top: 15px;
+            font-style: italic;
+            color: var(--medium-text);
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            padding: 0 10px;
+        }
+        
+        .royalty-notice {
+            text-align: center;
+            margin-top: 40px;
+            padding: 15px;
+            background-color: rgba(0, 100, 255, 0.1);
+            border-left: 4px solid #0066ff;
+            color: var(--medium-text);
+            font-size: 0.9rem;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        /* Pricing - Optimized */
+        .pricing-container {
+            max-width: 800px;
+            margin: 0 auto;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .pricing-table {
+            width: 100%;
+            min-width: 500px;
+            border-collapse: collapse;
+            font-family: var(--header-font);
+            margin-bottom: 30px;
+        }
+        
+        .pricing-table th {
+            background-color: rgba(0, 255, 65, 0.1);
+            color: var(--accent-color);
+            padding: clamp(12px, 2vw, 20px);
+            text-align: left;
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+        }
+        
+        .pricing-table td {
+            padding: clamp(12px, 2vw, 20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-text);
+            font-size: clamp(0.85rem, 2vw, 1rem);
+        }
+        
+        .pricing-table tr:nth-child(even) {
+            background-color: rgba(20, 20, 20, 0.5);
+        }
+        
+        .pricing-table tr:hover {
+            background-color: rgba(0, 255, 65, 0.05);
+        }
+        
+        .package-name {
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+        
+        .crypto-note {
+            text-align: center;
+            margin-top: 30px;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            padding: 0 10px;
+        }
+        
+        /* Contact Form - Optimized */
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: clamp(20px, 3vw, 30px);
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-family: var(--header-font);
+            color: var(--accent-color);
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: clamp(12px, 2vw, 15px);
+            background-color: rgba(20, 20, 20, 0.7);
+            border: 1px solid rgba(0, 255, 65, 0.3);
+            color: var(--light-text);
+            font-family: var(--body-font);
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            border-radius: 3px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px rgba(0, 255, 65, 0.2);
+        }
+        
+        /* Footer */
+        .footer {
+            padding: clamp(30px, 5vw, 50px) 0;
+            text-align: center;
+            background-color: var(--darker-bg);
+        }
+        
+        .footer p {
+            margin-bottom: 10px;
+            color: var(--medium-text);
+            font-size: clamp(0.85rem, 2vw, 1rem);
+        }
+        
+        .reddit-badge {
+            display: inline-block;
+            background-color: #ff4500;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-family: var(--header-font);
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            margin-bottom: 15px;
+        }
+        
+        /* Responsive Media Queries */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                flex-direction: column;
+                background-color: rgba(10, 10, 10, 0.98);
+                width: 100%;
+                text-align: center;
+                padding: 20px 0;
+                border-top: 1px solid rgba(0, 255, 65, 0.2);
+                transition: right 0.3s ease;
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .profile-image-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .profile-placeholder {
+                font-size: 3rem;
+            }
+            
+            .image-slider {
+                height: 350px;
+            }
+            
+            .slider-handle {
+                width: 40px;
+                height: 40px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding-top: 100px;
+            }
+            
+            .profile-image-container {
+                width: 130px;
+                height: 130px;
+            }
+            
+            .profile-placeholder {
+                font-size: 2.5rem;
+            }
+            
+            .image-slider {
+                height: 250px;
+            }
+            
+            .slider-handle {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .slider-label {
+                font-size: 0.7rem;
+                padding: 3px 10px;
+            }
+            
+            .pricing-table {
+                min-width: 350px;
+            }
+        }
+        
+        @media (min-width: 1200px) {
+            .container {
+                padding: 0;
+            }
+        }
+        
+        /* Performance Optimizations */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">nkDevWorks</div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#security">Security Protocol</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Open Ticket</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <div class="profile-image-container">
+                <!-- PROFILE IMAGE - REPLACE WITH YOUR IMAGE URL -->
+                <img src="./profile.jpg" 
+                     alt="nkDevWorks Profile" 
+                     class="profile-image" 
+                     id="profile-pic">
+                <div class="profile-placeholder" id="profile-placeholder">
+                    <i class="fas fa-camera"></i>
+                </div>
+            </div>
+            <h1>Manual Precision. Low AI Artifacts. 100% Private.</h1>
+            <p class="hero-subtitle">High-end photo restoration, enhancing, image manipulation and forensic editing processed on secure, offline Linux systems. No filters. Just pixels.</p>
+            <a href="#contact" class="glitch-btn">Start Secure Upload ></a>
+        </div>
+    </section>
+
+    <!-- Security Protocol Section -->
+    <section id="security" class="section">
+        <div class="container">
+            <h2 class="section-title">_SECURITY_PROTOCOL</h2>
+            <div class="protocol-grid">
+                <div class="protocol-card">
+                    <div class="protocol-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>Offline Processing</h3>
+                    <p>Images are edited locally on air-gapped Linux machines. No cloud storage, no internet exposure, no third-party algorithms touching your files.</p>
+                </div>
+                <div class="protocol-card">
+                    <div class="protocol-icon">
+                        <i class="fas fa-trash-alt"></i>
+                    </div>
+                    <h3>24-Hour Purge</h3>
+                    <p>Source files and edits are permanently wiped from my side after payment completion. Your data doesn't linger on my drives.</p>
+                </div>
+                <div class="protocol-card">
+                    <div class="protocol-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3>Anonymity</h3>
+                    <p>No questions asked. Whether it's a family memory or a sensitive document, your data remains yours. I process, you own the results.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section">
+        <div class="container">
+            <h2 class="section-title">_CASE_FILES</h2>
+            <div class="portfolio-container">
+                <!-- SLIDER 1 -->
+                <div class="slider-container">
+                    <div class="image-slider" id="slider1">
+                        <div class="slider-labels">
+                            <span class="slider-label">Before</span>
+                            <span class="slider-label">After</span>
+                        </div>
+                        <div class="slider-divider" id="divider1"></div>
+                        <div class="slider-handle" id="handle1"></div>
+                        <!-- Before Image - REPLACE WITH YOUR IMAGE URL -->
+                        <img src="./grandpa_before.jpg" 
+                             alt="Before: Example Restoration" 
+                             class="slider-image slider-before" 
+                             id="img1-before">
+                        <!-- After Image - REPLACE WITH YOUR IMAGE URL -->
+                        <img src="./grandpa_after.jpg" 
+                             alt="After: Example Restoration" 
+                             class="slider-image slider-after" 
+                             id="img1-after">
+                    </div>
+                    <p class="slider-caption">Exhibit A: The Grandpa Un-blur - "Manual frequency separation & pixel reconstruction"</p>
+                </div>
+                
+                <!-- SLIDER 2 -->
+                <div class="slider-container">
+                    <div class="image-slider" id="slider2">
+                        <div class="slider-labels">
+                            <span class="slider-label">Before</span>
+                            <span class="slider-label">After</span>
+                        </div>
+                        <div class="slider-divider" id="divider2"></div>
+                        <div class="slider-handle" id="handle2"></div>
+                        <!-- Before Image - REPLACE WITH YOUR IMAGE URL -->
+                        <img src="./underwater_before.png" 
+                             alt="Before: Underwater Color Correction" 
+                             class="slider-image slider-before" 
+                             id="img2-before">
+                        <!-- After Image - REPLACE WITH YOUR IMAGE URL -->
+                        <img src="./underwater_after.jpg" 
+                             alt="After: Underwater Color Correction" 
+                             class="slider-image slider-after" 
+                             id="img2-after">
+                    </div>
+                    <p class="slider-caption">Exhibit B: The Underwater Color Grade - "Red-spectrum recovery without AI hallucinations"</p>
+                </div>
+                
+                <!-- SLIDER 3 -->
+                <div class="slider-container">
+                    <div class="image-slider" id="slider3">
+                        <div class="slider-labels">
+                            <span class="slider-label">Before</span>
+                            <span class="slider-label">After</span>
+                        </div>
+                        <div class="slider-divider" id="divider3"></div>
+                        <div class="slider-handle" id="handle3"></div>
+                        <!-- Before Image - REPLACE WITH YOUR IMAGE URL -->
+                        <img src="./doc_before.png" 
+                             alt="Before: Document Restoration" 
+                             class="slider-image slider-before" 
+                             id="img3-before">
+                        <!-- After Image - REPLACE WITH YOUR IMAGE URL -->
+                        <img src="./doc_after.jpg" 
+                             alt="After: Document Restoration" 
+                             class="slider-image slider-after" 
+                             id="img3-after">
+                    </div>
+                    <p class="slider-caption">Exhibit C: The Text/Document Clean - "Perspective correction and grain matching"</p>
+                </div>
+                
+                <div class="royalty-notice">
+                    <p><i class="fas fa-info-circle"></i> All photos used in this demonstration are sourced from royalty-free sites for portfolio purposes only.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section">
+        <div class="container">
+            <h2 class="section-title">_RATE_CARD</h2>
+            <div class="pricing-container">
+                <table class="pricing-table">
+                    <thead>
+                        <tr>
+                            <th>Package</th>
+                            <th>Price</th>
+                            <th>Ideal For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="package-name">Standard</td>
+                            <td>$15</td>
+                            <td>Light fixes, color correction, object removal.</td>
+                        </tr>
+                        <tr>
+                            <td class="package-name">Restoration</td>
+                            <td>$35</td>
+                            <td>Damage repair, stain removal, manual un-blurring.</td>
+                        </tr>
+                        <tr>
+                            <td class="package-name">Precision</td>
+                            <td>$60+</td>
+                            <td>Complex reconstruction, text matching, bulk orders.</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="crypto-note">
+                    <p>Bitcoin/Crypto & PayPal Accepted. <a href="https://www.paypal.com/ncp/payment/BCYLBRAJWXV6E" target="_blank">Tip via PayPal</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+<section id="contact" class="section">
+    <div class="container">
+        <h2 class="section-title">_OPEN_TICKET</h2>
+        
+        <div class="form-container">
+            <!-- Security Protocol Header -->
+            <div class="security-header" style="text-align: center; margin-bottom: 30px; padding: 20px; background: rgba(10, 10, 10, 0.8); border: 1px solid rgba(0, 255, 65, 0.3); border-radius: 5px;">
+                <div style="display: flex; align-items: center; justify-content: center; gap: 15px; margin-bottom: 10px;">
+                    <div style="color: #00ff41; font-size: 1.5rem;">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 style="color: #00ff41; font-family: 'Roboto Mono', monospace; margin: 0;">
+                        SECURE UPLOAD PROTOCOL
+                    </h3>
+                </div>
+                <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 15px;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-server" style="color: #00ff41;"></i>
+                        <span style="color: #aaa; font-size: 0.9rem;">Offline Processing</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-trash-alt" style="color: #00ff41;"></i>
+                        <span style="color: #aaa; font-size: 0.9rem;">24-Hour Purge</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <i class="fas fa-user-secret" style="color: #00ff41;"></i>
+                        <span style="color: #aaa; font-size: 0.9rem;">Complete Anonymity</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tally Form Embed -->
+            <div class="tally-form-embed">
+                <iframe 
+                    src="https://tally.so/embed/yP24JB?transparentBackground=1&hideTitle=1&alignLeft=1&dynamicHeight=1&hideLogo=1" 
+                    width="100%" 
+                    height="650" 
+                    frameborder="0" 
+                    marginheight="0" 
+                    marginwidth="0"
+                    title="Secure Photo Edit Request Form"
+                    loading="lazy"
+                    style="background: transparent;">
+                </iframe>
+            </div>
+            
+            <!-- Alternative Options & Notes -->
+            <div class="form-footer" style="margin-top: 40px; text-align: center;">
+                <div style="display: flex; flex-direction: column; gap: 20px; align-items: center;">
+                    <!-- Alternative Links -->
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                        <a href="https://tally.so/r/yP24JB" 
+                           target="_blank" 
+                           class="glitch-btn"
+                           style="text-decoration: none; min-width: 220px;">
+                            <i class="fas fa-external-link-alt"></i> OPEN IN NEW TAB
+                        </a>
+                        
+                        <a href="mailto:YOUR_EMAIL@example.com?subject=Photo%20Edit%20Request%20-%20nkDevWorks&body=Please%20include:%0A%0A1.%20Your%20name%0A2.%20Service%20needed%20(Restoration/Color/Precision)%0A3.%20File%20link%20(Google%20Drive,%20Dropbox,%20or%20WeTransfer)%0A4.%20Specific%20requirements" 
+                           class="glitch-btn"
+                           style="text-decoration: none; background: transparent; border-color: #00ffff; color: #00ffff; min-width: 220px;">
+                            <i class="fas fa-envelope"></i> ALTERNATIVE: EMAIL
+                        </a>
+                    </div>
+                    
+                    <!-- Important Notes -->
+                    <div style="max-width: 600px; margin-top: 20px; padding: 15px; background: rgba(0, 100, 255, 0.05); border: 1px solid rgba(0, 100, 255, 0.3); border-radius: 5px;">
+                        <div style="display: flex; align-items: flex-start; gap: 10px;">
+                            <div style="color: #0066ff; font-size: 1.2rem;">
+                                <i class="fas fa-info-circle"></i>
+                            </div>
+                            <div style="text-align: left;">
+                                <p style="color: #00ffff; margin-bottom: 8px; font-weight: bold; font-size: 0.9rem;">
+                                    IMPORTANT NOTES:
+                                </p>
+                                <ul style="color: #aaa; font-size: 0.85rem; margin: 0; padding-left: 20px;">
+                                    <li>Maximum file size: <strong>10MB</strong> (Tally free tier limit)</li>
+                                    <li>For larger files, use cloud storage (Google Drive, Dropbox) and include the link</li>
+                                    <li>You will receive a confirmation email immediately after submission</li>
+                                    <li>Quote provided within <strong>24 hours</strong> of submission</li>
+                                    <li>All payments via <strong>PayPal or Crypto</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonials/Trust Indicators -->
+                    <div style="margin-top: 20px; padding: 15px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                            <span style="color: #00ff41; font-family: 'Roboto Mono', monospace; font-size: 0.9rem;">
+                                <i class="fas fa-lock"></i> 256-bit Encryption
+                            </span>
+                            <span style="color: #666;">•</span>
+                            <span style="color: #00ff41; font-family: 'Roboto Mono', monospace; font-size: 0.9rem;">
+                                <i class="fab fa-reddit"></i> Verified Reddit Contributor
+                            </span>
+                            <span style="color: #666;">•</span>
+                            <span style="color: #00ff41; font-family: 'Roboto Mono', monospace; font-size: 0.9rem;">
+                                <i class="fas fa-user-shield"></i> No Data Retention
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="reddit-badge">
+                <i class="fab fa-reddit"></i> Verified Reddit Contributor
+            </div>
+            <p>nkDevWorks | Professional Photo Editing & Forensic Restoration</p>
+            <p>© <span id="current-year"></span> | All Rights Reserved</p>
+            <p>Secure. Private. Precise.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Debounce function for performance
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+        
+        // Throttle function for performance
+        function throttle(func, limit) {
+            let inThrottle;
+            return function() {
+                const args = arguments;
+                const context = this;
+                if (!inThrottle) {
+                    func.apply(context, args);
+                    inThrottle = true;
+                    setTimeout(() => inThrottle = false, limit);
+                }
+            };
+        }
+        
+        // Initialize the current year in footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        if (mobileMenuBtn && navLinks) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Close menu when clicking on a link
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+        }
+        
+        // Custom Slider Functionality with performance optimization
+        function createSlider(sliderId) {
+            const slider = document.getElementById(sliderId);
+            const divider = document.getElementById(`divider${sliderId.slice(-1)}`);
+            const handle = document.getElementById(`handle${sliderId.slice(-1)}`);
+            const beforeImg = slider.querySelector('.slider-before');
+            
+            if (!slider || !divider || !handle || !beforeImg) return;
+            
+            let isDragging = false;
+            let animationFrame = null;
+            
+            // Performance optimized update function
+            const updateSlider = throttle((clientX) => {
+                if (animationFrame) {
+                    cancelAnimationFrame(animationFrame);
+                }
+                
+                animationFrame = requestAnimationFrame(() => {
+                    const sliderRect = slider.getBoundingClientRect();
+                    let position = ((clientX - sliderRect.left) / sliderRect.width) * 100;
+                    
+                    // Keep position within bounds
+                    position = Math.max(0, Math.min(100, position));
+                    
+                    // Update before image width and slider position
+                    beforeImg.style.width = `${position}%`;
+                    divider.style.left = `${position}%`;
+                    handle.style.left = `${position}%`;
+                });
+            }, 16); // ~60fps
+            
+            // Mouse events
+            handle.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                isDragging = true;
+                slider.style.cursor = 'ew-resize';
+            });
+            
+            slider.addEventListener('mousedown', (e) => {
+                if (e.target === handle || e.target === divider) return;
+                e.preventDefault();
+                isDragging = true;
+                slider.style.cursor = 'ew-resize';
+                updateSlider(e.clientX);
+            });
+            
+            // Touch events for mobile
+            handle.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                isDragging = true;
+            });
+            
+            slider.addEventListener('touchstart', (e) => {
+                if (e.target === handle || e.target === divider) return;
+                e.preventDefault();
+                isDragging = true;
+                const touch = e.touches[0];
+                updateSlider(touch.clientX);
+            });
+            
+            // Document level events
+            const handleMouseMove = (e) => {
+                if (!isDragging) return;
+                updateSlider(e.clientX);
+            };
+            
+            const handleTouchMove = (e) => {
+                if (!isDragging) return;
+                e.preventDefault();
+                const touch = e.touches[0];
+                updateSlider(touch.clientX);
+            };
+            
+            const handleStopDrag = () => {
+                isDragging = false;
+                slider.style.cursor = 'default';
+                if (animationFrame) {
+                    cancelAnimationFrame(animationFrame);
+                    animationFrame = null;
+                }
+            };
+            
+            // Use passive listeners for better performance
+            document.addEventListener('mousemove', handleMouseMove, { passive: true });
+            document.addEventListener('touchmove', handleTouchMove, { passive: false });
+            document.addEventListener('mouseup', handleStopDrag);
+            document.addEventListener('touchend', handleStopDrag);
+            
+            // Prevent image dragging
+            slider.querySelectorAll('img').forEach(img => {
+                img.addEventListener('dragstart', (e) => e.preventDefault());
+            });
+            
+            // Initialize slider at 50%
+            beforeImg.style.width = '50%';
+            divider.style.left = '50%';
+            handle.style.left = '50%';
+        }
+        
+        // Initialize all sliders when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Create sliders
+            createSlider('slider1');
+            createSlider('slider2');
+            createSlider('slider3');
+            
+            // Add typing effect to hero title
+            const heroTitle = document.querySelector('.hero h1');
+            if (heroTitle) {
+                const originalText = heroTitle.textContent;
+                heroTitle.textContent = '';
+                
+                let i = 0;
+                const typeWriter = () => {
+                    if (i < originalText.length) {
+                        heroTitle.textContent += originalText.charAt(i);
+                        i++;
+                        setTimeout(typeWriter, 30);
+                    }
+                };
+                
+                setTimeout(typeWriter, 500);
+            }
+            
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerOffset = 80;
+                        const elementPosition = targetElement.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Form submission feedback
+            const form = document.querySelector('form');
+            if (form) {
+                form.addEventListener('submit', function() {
+                    const submitBtn = this.querySelector('.glitch-btn');
+                    if (submitBtn) {
+                        const originalText = submitBtn.textContent;
+                        submitBtn.textContent = '[ PROCESSING... ]';
+                        submitBtn.style.opacity = '0.7';
+                        
+                        setTimeout(() => {
+                            submitBtn.textContent = originalText;
+                            submitBtn.style.opacity = '1';
+                        }, 5000);
+                    }
+                });
+            }
+            
+            // Image fallback handling
+            const profilePic = document.getElementById('profile-pic');
+            const profilePlaceholder = document.getElementById('profile-placeholder');
+            
+            if (profilePic && profilePlaceholder) {
+                profilePic.onerror = function() {
+                    this.style.display = 'none';
+                    profilePlaceholder.style.display = 'block';
+                };
+                
+                // Hide placeholder if image loads successfully
+                profilePic.onload = function() {
+                    profilePlaceholder.style.display = 'none';
+                    this.style.display = 'block';
+                };
+                
+                // Initial check
+                if (!profilePic.src || profilePic.complete && profilePic.naturalHeight === 0) {
+                    profilePic.style.display = 'none';
+                    profilePlaceholder.style.display = 'block';
+                } else {
+                    profilePlaceholder.style.display = 'none';
+                }
+            }
+            
+            // Lazy load background images
+            const lazyLoadBackground = () => {
+                const heroBg = document.querySelector('.hero::before');
+                if (heroBg) {
+                    // Already loaded via CSS
+                }
+            };
+            
+            lazyLoadBackground();
+        });
+        
+        // Optimized scroll handler
+        const handleNavbarScroll = debounce(() => {
+            const navbar = document.querySelector('.navbar');
+            if (navbar) {
+                if (window.scrollY > 50) {
+                    navbar.style.backgroundColor = 'rgba(5, 5, 5, 0.98)';
+                } else {
+                    navbar.style.backgroundColor = 'rgba(10, 10, 10, 0.95)';
+                }
+            }
+        }, 10);
+        
+        window.addEventListener('scroll', handleNavbarScroll);
+        
+        // Handle window resize
+        const handleResize = debounce(() => {
+            // Close mobile menu on resize to desktop
+            if (window.innerWidth > 768 && navLinks) {
+                navLinks.classList.remove('active');
+                if (mobileMenuBtn) {
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            }
+        }, 100);
+        
+        window.addEventListener('resize', handleResize);
+        
+        // Optimize images
+        const optimizeImages = () => {
+            document.querySelectorAll('img').forEach(img => {
+                if (!img.loading) {
+                    img.loading = 'lazy';
+                }
+            });
+        };
+        
+        // Call after load
+        window.addEventListener('load', optimizeImages);
+    </script>
+</body>
+</html>
